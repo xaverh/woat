@@ -1,0 +1,7 @@
+; SPDX-FileCopyrightText: © 2026 Ricardo Mapurunga Junior
+; SPDX-License-Identifier: 0BSD
+
+(executable
+ (public_name tinyrwm)
+ (name main)
+ (libraries wayland river xkbcommon eio_main))
