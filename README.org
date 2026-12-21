@@ -150,7 +150,8 @@ Guix ships dune 3.19.1. This project asks for dune 3.25, so the manifest
 builds that dune instead of using the distribution package. It also builds
 the OCaml libraries Guix does not have at the versions woat needs (eio
 1.6, ocaml-wayland, ocaml-xkbcommon, and their dependencies) with OCaml
-5.4.1. The default Guix compiler is 4.14, which is too old for eio 1.6.
+5.5.2. Guix's newest packaged compiler is 5.4.1. The default is 4.14,
+which is too old for eio 1.6.
 
 ** Running
 :PROPERTIES:
