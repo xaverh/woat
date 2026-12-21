@@ -4,7 +4,7 @@
 ;;;
 ;;; Guix's dune is 3.19.1, and the default OCaml is 4.14.3. Guix's
 ;;; newest 5.x compiler is 5.4.1. This file builds OCaml 5.5.2 from
-;;; the release tarball, and dune 3.25, because this dune-project
+;;; the Inria release tarball, and dune 3.25, because this dune-project
 ;;; requires that dune. eio 1.6 requires OCaml 5.2 or newer.
 ;;; ocaml-wayland, ocaml-xkbcommon, and a current eio are not Guix
 ;;; packages, so they are defined here and built with that compiler.
@@ -25,8 +25,9 @@
   (specification->package name))
 
 ;;; Guix stops at 5.4.1. Inherit that recipe and point it at 5.5.2.
-;;; The release tarball includes configure, so the gnu-build-system
-;;; phases from ocaml-5.4 still apply.
+;;; The GitHub release asset is a git-archive and omits testsuite/tests,
+;;; so the inherited check phase fails. The Inria tarball has the tests
+;;; and configure, so the ocaml-5.4 phases still apply.
 (define ocaml-5.5
   (package
     (inherit ocaml-5.4)
@@ -34,9 +35,9 @@
     (source
      (origin
        (method url-fetch)
-       (uri "https://github.com/ocaml/ocaml/releases/download/5.5.2/ocaml-5.5.2.tar.gz")
+       (uri "https://caml.inria.fr/pub/distrib/ocaml-5.5/ocaml-5.5.2.tar.xz")
        (sha256
-        (base32 "08qmkbggfpksm2d6dz97ybhi2cv6f3sm9wmr2m4z1r7wwkszwgxv"))))))
+        (base32 "038y0jmqz8f35jig3r9s4lvgl540am3ivrqzbyimsqlbmnxf20sm"))))))
 
 (define findlib-5.5
   (package
