@@ -1,6 +1,6 @@
 version = 1
 
 [[annotations]]
-SPDX-FileCopyrightText = "© 2026 Isaac Freund"
+SPDX-FileCopyrightText = "© 2026 Xaver Hellauer <xaver@hellauer.bayern>"
 SPDX-License-Identifier = "0BSD"
-path = "tinyrwm.opam" # generated file
+path = "woat.opam"
