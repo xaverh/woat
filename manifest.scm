@@ -248,7 +248,8 @@ scanner uses the 1.x Cmd API.")
        #:ocaml ,ocaml-5.5
        #:findlib ,findlib-5.5
        #:dune ,dune-3.25
-       #:build-flags (list "--release")
+       ;; dune 3.25's -p already implies --release, and --release
+       ;; expands to --root. A second --release repeats --root.
        ,@(if drop-mdx?
              `(#:phases (modify-phases %standard-phases
                           ,drop-mdx-phase))
@@ -282,7 +283,6 @@ scanner uses the 1.x Cmd API.")
        #:ocaml ,ocaml-5.5
        #:findlib ,findlib-5.5
        #:dune ,dune-3.25
-       #:build-flags (list "--release")
        #:phases
        (modify-phases %standard-phases
          ;; The dune tree vendors csexp. Use the separate package.
@@ -295,32 +295,22 @@ scanner uses the 1.x Cmd API.")
     (description
      "dune-configurator 3.25, built from the same tarball as dune.")))
 
-(define (arguments-have-package? args)
-  ;; Guix passes --release itself unless #:package is set. A second
-  ;; --release makes dune 3.25 repeat --root and refuse to build.
-  (let loop ((args args))
-    (and (not (null? args))
-         (or (eq? (car args) #:package)
-             (loop (cddr args))))))
-
 (define* (retarget p #:key (propagated '()) (native '()) (inputs '()))
-  "Rebuild P with OCaml 5.5 and dune 3.25. Drop Guix's test inputs."
-  (let ((args (package-arguments p)))
-    (package
-      (inherit p)
-      (arguments
-       (ensure-keyword-arguments
-        args
-        `(#:ocaml ,ocaml-5.5
-          #:findlib ,findlib-5.5
-          #:dune ,dune-3.25
-          #:tests? #f
-          ,@(if (arguments-have-package? args)
-                '(#:build-flags (list "--release"))
-                '()))))
-      (propagated-inputs propagated)
-      (native-inputs native)
-      (inputs inputs))))
+  "Rebuild P with OCaml 5.5 and dune 3.25. Drop Guix's test inputs.
+Do not add --release. Guix adds it when #:package is unset, and
+dune 3.25's -p already implies it when #:package is set."
+  (package
+    (inherit p)
+    (arguments
+     (ensure-keyword-arguments
+      (package-arguments p)
+      `(#:ocaml ,ocaml-5.5
+        #:findlib ,findlib-5.5
+        #:dune ,dune-3.25
+        #:tests? #f)))
+    (propagated-inputs propagated)
+    (native-inputs native)
+    (inputs inputs)))
 
 (define bigarray-compat-5.5
   (retarget ocaml-bigarray-compat))
