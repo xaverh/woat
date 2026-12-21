@@ -419,7 +419,9 @@ The build compiles the vendored liburing."
       `(#:package "eio_linux")))
     (propagated-inputs
      (list eio-5.5 uring-5.5 fmt-5.5))
-    (native-inputs '())
+    ;; Stubs include lib_eio/unix/include, whose discover.exe needs
+    ;; dune-configurator even when only the eio_linux package is built.
+    (native-inputs (list dune-configurator-3.25))
     (synopsis "Linux io_uring backend for eio")
     (description "eio_linux 1.6.")))
 
@@ -433,7 +435,8 @@ The build compiles the vendored liburing."
       `(#:package "eio_posix")))
     (propagated-inputs
      (list eio-5.5 iomux-5.5 fmt-5.5))
-    (native-inputs '())
+    ;; Same discover.exe dependency as eio_linux, plus its own.
+    (native-inputs (list dune-configurator-3.25))
     (synopsis "POSIX backend for eio")
     (description "eio_posix 1.6.")))
 
