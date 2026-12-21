@@ -162,7 +162,15 @@ scanner uses the 1.x Cmd API.")
      `(#:tests? #f
        #:ocaml ,ocaml-5.5
        #:findlib ,findlib-5.5
-       #:build-flags (list "build" "--with-js_of_ocaml" "false")
+       ;; Conf.with_pkg defaults to true and does not probe ocamlfind,
+       ;; so every optional reporter is built unless it is turned off.
+       ;; wayland's library only depends on logs itself.
+       #:build-flags (list "build"
+                      "--with-js_of_ocaml" "false"
+                      "--with-fmt" "false"
+                      "--with-cmdliner" "false"
+                      "--with-lwt" "false"
+                      "--with-base-threads" "false")
        #:phases (modify-phases %standard-phases
                   (delete 'configure))))
     (native-inputs (topkg-inputs))
