@@ -1,6 +1,3 @@
-; SPDX-FileCopyrightText: © 2026 Ricardo Mapurunga Junior
-; SPDX-License-Identifier: 0BSD
-
 (library
  (name river)
  (libraries wayland))

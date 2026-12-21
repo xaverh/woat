@@ -1,7 +1,3 @@
-(* SPDX-FileCopyrightText: © 2026 Xaver Hellauer <xaver@hellauer.bayern> *)
-(* SPDX-FileCopyrightText: © 2026 Grok <grok@x.ai> *)
-(* SPDX-License-Identifier: 0BSD *)
-
 (* Numbers checked against xoat's setup.c for a 1920x1080 output at 60/50
    and the same output turned portrait. *)
 

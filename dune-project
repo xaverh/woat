@@ -1,13 +1,6 @@
 (lang dune 3.21)
 
-; SPDX-FileCopyrightText: © 2026 Ricardo Mapurunga Junior
-; SPDX-FileCopyrightText: © 2026 Xaver Hellauer <xaver@hellauer.bayern>
-; SPDX-FileCopyrightText: © 2026 Grok <grok@x.ai>
-; SPDX-License-Identifier: 0BSD
-
 (name woat)
-
-(generate_opam_files true)
 
 (source
  (github xaverh/woat))

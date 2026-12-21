@@ -1,8 +1,3 @@
-; SPDX-FileCopyrightText: © 2026 Ricardo Mapurunga Junior
-; SPDX-FileCopyrightText: © 2026 Xaver Hellauer <xaver@hellauer.bayern>
-; SPDX-FileCopyrightText: © 2026 Grok <grok@x.ai>
-; SPDX-License-Identifier: 0BSD
-
 (library
  (name woat_layout)
  (wrapped false)

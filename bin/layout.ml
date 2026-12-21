@@ -1,7 +1,3 @@
-(* SPDX-FileCopyrightText: © 2026 Xaver Hellauer <xaver@hellauer.bayern> *)
-(* SPDX-FileCopyrightText: © 2026 Grok <grok@x.ai> *)
-(* SPDX-License-Identifier: 0BSD *)
-
 (* Pure geometry for woat's three static spots.
    Ported from seanpringle/xoat setup.c and spot.c. The numbers are the
    same, including the portrait rotation and the 10..90 percent clamp. *)

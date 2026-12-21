@@ -1,8 +1,3 @@
-(* SPDX-FileCopyrightText: © 2026 Ricardo Mapurunga Junior *)
-(* SPDX-FileCopyrightText: © 2026 Xaver Hellauer <xaver@hellauer.bayern> *)
-(* SPDX-FileCopyrightText: © 2026 Grok <grok@x.ai> *)
-(* SPDX-License-Identifier: 0BSD *)
-
 (* woat — Wayland obstinate asymmetric tiler.
    A river window manager with xoat's three static spots.
    Edit the values in the Config section; the rest is policy. *)
